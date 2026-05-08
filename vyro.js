@@ -10,6 +10,17 @@ function render(element, content) {
   }
 }
 
+function createEffect(fn) {
+  const effect = function effect(...args) {
+    try {
+      currentEffect = effect;
+      return fn(...args);
+    } finally {
+      currentEffect = null;
+    }
+  };
+}
+
 function reactive(obj) {
   const keys = Object.keys(obj);
 
@@ -32,27 +43,30 @@ function reactive(obj) {
     });
   });
 
-  function track(target, key) {
-    if (currentEffect) {
-      let deps = depsMap.get(target);
-      if (!deps) {
-        deps = new Map();
-        deps.set(target, deps);
-      }
-
-      let dep = deps.get(key);
-      if (!dep) {
-        dep = new Set();
-        deps.set(key, dep);
-      }
-
-      deps.add();
-    }
-  }
-
-  function trigger(target, key) {
-    console.log(target, key);
-  }
-
   return reactiveObj;
+}
+
+function track(target, key) {
+  if (currentEffect) {
+    let deps = depsMap.get(target);
+    if (!deps) {
+      deps = new Map();
+      deps.set(target, deps);
+    }
+
+    let dep = deps.get(key);
+    if (!dep) {
+      dep = new Set();
+      deps.set(key, dep);
+    }
+
+    deps.add(currentEffect);
+  }
+}
+
+function trigger(target, key) {
+  const deps = depsMap.get(target);
+  if (!deps) return;
+
+  const dep = deps.get(key);
 }

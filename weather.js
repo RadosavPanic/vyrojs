@@ -39,6 +39,10 @@ function fetchWeather(city) {
   }, 500);
 }
 
+createEffect(function () {
+  fetchWeather(state.selectedCity);
+});
+
 function updateSelectedCity(city) {
   state.selectedCity = city;
   fetchWeather(city);
