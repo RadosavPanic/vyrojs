@@ -48,7 +48,7 @@ function updateSelectedCity(city) {
   fetchWeather(city);
 }
 
-function renderApp() {
+createEffect(() => {
   render(
     "#container",
     `<select onChange=updateSelectedCity(this.value)>
@@ -66,6 +66,4 @@ function renderApp() {
     </div>
     `,
   );
-}
-
-renderApp();
+});
