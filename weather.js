@@ -39,13 +39,21 @@ function fetchWeather(city) {
   }, 500);
 }
 
+function updateSelectedCity(city) {
+  state.selectedCity = city;
+  fetchWeather(city);
+}
+
 function renderApp() {
   render(
     "#container",
     `<select onChange=updateSelectedCity(this.value)>
-      <option value="Tokyo">Tokyo</option>
-      <option value="London">London</option>
-      <option value="New York">New York</option>
+      ${Object.keys(mockWeatherData)
+        .map(
+          (city) =>
+            `<option value="${city}" ${city === state.selectedCity ? "selected" : ""}>${city}</option>`,
+        )
+        .join("")}
     </select>
     <div>
       <p>Temperature: ${state.weather.temperature}</p>
@@ -54,11 +62,6 @@ function renderApp() {
     </div>
     `,
   );
-}
-
-function updateSelectedCity(city) {
-  state.selectedCity = city;
-  fetchWeather(city);
 }
 
 renderApp();
